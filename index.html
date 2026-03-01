@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BDExchange – Dollar Buy & Sell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<header class="navbar">
+  <div class="logo">BD<span>Exchange</span></div>
+  <nav class="nav-links">
+    <a href="#exchange">Exchange</a>
+    <a href="#guide">গাইড</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-auth">
+    <button onclick="openModal('loginModal')" class="btn-outline">লগিন</button>
+    <button onclick="openModal('registerModal')" class="btn-filled">সাইনআপ</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <div class="ticker-badge">🟢 LIVE RATE: $1 = ১১৫ টাকা</div>
+    <h1>Dollar <span class="accent">বেচুন</span><br/>Bkash-এ পান</h1>
+    <p class="hero-sub">শুধুমাত্র <strong>LTC (Litecoin)</strong> গ্রহণযোগ্য &bull; <strong>Bkash</strong>-এ পেমেন্ট</p>
+    <div class="time-notice" id="timeNotice"></div>
+    <a href="#exchange" class="btn-hero">এখনই Exchange করুন ↓</a>
+  </div>
+  <div class="hero-visual">
+    <div class="coin-card">
+      <div class="coin-icon">Ł</div>
+      <div>
+        <div class="coin-name">Litecoin</div>
+        <div class="coin-sub">LTC → BDT</div>
+      </div>
+    </div>
+    <div class="rate-card">
+      <span class="rate-label">আজকের রেট</span>
+      <span class="rate-value">$1 = 115৳</span>
+    </div>
+  </div>
+</section>
+
+<!-- RULES BANNER -->
+<div class="rules-banner">
+  <div class="rule"><span>💰</span> Min: $0.20 | Max: $0.40</div>
+  <div class="rule"><span>🕙</span> রাত ১০টা – ১১টা (তাৎক্ষণিক)</div>
+  <div class="rule"><span>⏳</span> অন্য সময়: ২৪ ঘণ্টা অপেক্ষা</div>
+  <div class="rule"><span>📲</span> Bkash পেমেন্ট</div>
+</div>
+
+<!-- EXCHANGE FORM -->
+<section class="exchange-section" id="exchange">
+  <div class="section-header">
+    <h2>Dollar <span class="accent">Sell</span> করুন</h2>
+    <p>নিচের ফর্মটি পূরণ করুন। LTC পাঠানোর পর তথ্য দিন।</p>
+  </div>
+
+  <div class="exchange-container">
+    <!-- LTC Address Box -->
+    <div class="ltc-box">
+      <p class="ltc-label">আমাদের LTC Address-এ পাঠান:</p>
+      <div class="ltc-addr-wrap">
+        <code id="ltcAddress">LbYN5xVJnxrXzKxpHDf5J9xTqEv9rJhWqr</code>
+        <button class="copy-btn" onclick="copyLTC()">কপি</button>
+      </div>
+      <p class="ltc-limit">⚠️ শুধুমাত্র $0.20 থেকে $0.40 এর মধ্যে পাঠান</p>
+    </div>
+
+    <!-- Form -->
+    <form class="exchange-form" id="exchangeForm" onsubmit="submitForm(event)">
+
+      <!-- Amount -->
+      <div class="form-group">
+        <label>
+          পরিমাণ (USD)
+          <button type="button" class="help-btn" onclick="showHelp('amount')">?</button>
+        </label>
+        <div class="input-wrap">
+          <span class="input-prefix">$</span>
+          <input type="number" id="amount" name="amount" placeholder="0.20 – 0.40" step="0.01" min="0.20" max="0.40" required />
+        </div>
+        <div class="calc-preview" id="calcPreview"></div>
+      </div>
+
+      <!-- Bkash Number -->
+      <div class="form-group">
+        <label>
+          আপনার Bkash নম্বর
+          <button type="button" class="help-btn" onclick="showHelp('bkash')">?</button>
+        </label>
+        <div class="input-wrap">
+          <span class="input-prefix">📲</span>
+          <input type="tel" id="bkash" name="bkash" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}" required />
+        </div>
+      </div>
+
+      <!-- LTC Address -->
+      <div class="form-group">
+        <label>
+          আপনার LTC Receive Address
+          <button type="button" class="help-btn" onclick="showHelp('ltc')">?</button>
+        </label>
+        <div class="input-wrap">
+          <span class="input-prefix">Ł</span>
+          <input type="text" id="ltcReceive" name="ltcReceive" placeholder="L..." required />
+        </div>
+      </div>
+
+      <!-- Screenshot -->
+      <div class="form-group">
+        <label>
+          Transaction Screenshot
+          <button type="button" class="help-btn" onclick="showHelp('screenshot')">?</button>
+        </label>
+        <div class="screenshot-upload">
+          <input type="url" id="screenshotUrl" name="screenshotUrl" placeholder="imgbb.com/... লিংক পেস্ট করুন" required />
+          <a href="https://imgbb.com" target="_blank" class="upload-link">📤 imgbb.com-এ আপলোড করুন</a>
+        </div>
+        <p class="hint">imgbb.com-এ ফ্রিতে ছবি আপলোড করুন, তারপর লিংক এখানে দিন।</p>
+      </div>
+
+      <button type="submit" class="btn-submit">✅ Submit করুন</button>
+    </form>
+
+    <!-- Success message -->
+    <div class="success-box" id="successBox" style="display:none">
+      <div class="success-icon">🎉</div>
+      <h3>আবেদন গৃহীত হয়েছে!</h3>
+      <p id="successMsg"></p>
+      <button onclick="resetForm()" class="btn-outline" style="margin-top:1rem">নতুন Exchange</button>
+    </div>
+  </div>
+</section>
+
+<!-- BIGGER EXCHANGE BANNER -->
+<section class="promo-section">
+  <div class="promo-content">
+    <h3>$0.40-এর বেশি Sell করতে চান?</h3>
+    <p>আরও বেশি Dollar sell করুন <strong>$1 = 120 টাকা</strong> রেটে!</p>
+    <a href="https://exchangernet.com/?ref=28347" target="_blank" class="btn-promo">
+      ExchangerNet-এ যান →
+    </a>
+  </div>
+  <a href="https://exchangernet.com/?ref=28347" target="_blank">
+    <img title="Start to Exchange Now!" alt="Exchangernet" src="https://i.imgur.com/placeholder.gif" onerror="this.style.display='none'" />
+  </a>
+</section>
+
+<!-- GUIDE SECTION -->
+<section class="guide-section" id="guide">
+  <div class="section-header">
+    <h2>Trust Wallet থেকে কীভাবে <span class="accent">LTC পাঠাবেন?</span></h2>
+    <p>নিচের ভিডিও দেখুন এবং ধাপে ধাপে অনুসরণ করুন</p>
+  </div>
+  <div class="video-container">
+    <iframe
+      src="https://www.youtube.com/embed/watch?v=search&q=trust+wallet+litecoin+send+tutorial+bangla"
+      title="Trust Wallet থেকে LTC পাঠানোর গাইড"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">১</div>
+      <h4>Trust Wallet খুলুন</h4>
+      <p>আপনার Trust Wallet অ্যাপ ওপেন করুন এবং Litecoin (LTC) সিলেক্ট করুন।</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">২</div>
+      <h4>Send চাপুন</h4>
+      <p>"Send" বোতামে ক্লিক করুন এবং আমাদের LTC address কপি করে paste করুন।</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">৩</div>
+      <h4>পরিমাণ দিন</h4>
+      <p>$0.20 থেকে $0.40 এর মধ্যে পরিমাণ দিন। এর বেশি বা কম দেওয়া যাবে না।</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">৪</div>
+      <h4>Confirm করুন</h4>
+      <p>Transaction নিশ্চিত করুন এবং Screenshot নিন। তারপর ফর্ম পূরণ করুন।</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-header">
+    <h2>সাধারণ <span class="accent">প্রশ্নোত্তর</span></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">কতক্ষণের মধ্যে Bkash পাব? <span>+</span></button>
+      <div class="faq-a">রাত ১০টা – ১১টার মধ্যে Exchange করলে তাৎক্ষণিক পাবেন। অন্য সময় করলে সর্বোচ্চ ২৪ ঘণ্টা লাগতে পারে।</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">কোন Cryptocurrency গ্রহণ করা হয়? <span>+</span></button>
+      <div class="faq-a">শুধুমাত্র LTC (Litecoin) গ্রহণ করা হয়। Bitcoin, Ethereum বা অন্য কোনো coin গ্রহণ করা হয় না।</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">আমি কি $0.40 এর বেশি sell করতে পারব? <span>+</span></button>
+      <div class="faq-a">এই সাইটে না। $0.40 এর বেশি sell করতে <a href="https://exchangernet.com/?ref=28347" target="_blank">ExchangerNet</a>-এ যান।</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Screenshot কোথায় আপলোড করব? <span>+</span></button>
+      <div class="faq-a"><a href="https://imgbb.com" target="_blank">imgbb.com</a>-এ ফ্রিতে আপলোড করুন, তারপর লিংকটি ফর্মে দিন।</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">BD<span>Exchange</span></div>
+      <p>দ্রুত, নিরাপদ এবং বিশ্বস্ত Dollar Exchange সেবা।</p>
+    </div>
+    <div class="footer-links">
+      <h5>লিংক</h5>
+      <a href="#exchange">Exchange করুন</a>
+      <a href="#guide">গাইড</a>
+      <a href="https://exchangernet.com/?ref=28347" target="_blank">ExchangerNet</a>
+    </div>
+    <div class="footer-contact">
+      <h5>যোগাযোগ</h5>
+      <p>সমস্যায় পড়লে আমাদের সাথে যোগাযোগ করুন।</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 BDExchange. সর্বস্বত্ব সংরক্ষিত।</p>
+  </div>
+</footer>
+
+<!-- HELP POPUP -->
+<div class="modal-overlay" id="helpModal" onclick="closeHelp(event)">
+  <div class="help-popup">
+    <button class="close-btn" onclick="closeModal('helpModal')">✕</button>
+    <div id="helpContent"></div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="closeModal2(event,'loginModal')">
+  <div class="auth-modal">
+    <button class="close-btn" onclick="closeModal('loginModal')">✕</button>
+    <h3>লগিন করুন</h3>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>ইমেইল</label>
+        <input type="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label>পাসওয়ার্ড</label>
+        <input type="password" placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn-submit">লগিন</button>
+      <p class="switch-auth">অ্যাকাউন্ট নেই? <a href="#" onclick="switchModal('loginModal','registerModal')">সাইনআপ করুন</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal" onclick="closeModal2(event,'registerModal')">
+  <div class="auth-modal">
+    <button class="close-btn" onclick="closeModal('registerModal')">✕</button>
+    <h3>নতুন অ্যাকাউন্ট তৈরি করুন</h3>
+    <form onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label>নাম</label>
+        <input type="text" placeholder="আপনার নাম" required />
+      </div>
+      <div class="form-group">
+        <label>ইমেইল</label>
+        <input type="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label>মোবাইল নম্বর</label>
+        <input type="tel" placeholder="01XXXXXXXXX" required />
+      </div>
+      <div class="form-group">
+        <label>পাসওয়ার্ড</label>
+        <input type="password" placeholder="কমপক্ষে ৬ সংখ্যা" minlength="6" required />
+      </div>
+      <button type="submit" class="btn-submit">অ্যাকাউন্ট তৈরি করুন</button>
+      <p class="switch-auth">অ্যাকাউন্ট আছে? <a href="#" onclick="switchModal('registerModal','loginModal')">লগিন করুন</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
